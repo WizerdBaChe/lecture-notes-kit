@@ -14,6 +14,7 @@ lecture-notes-kit/
 │   ├── organizer.py                章首卡片圖、章尾關係圖（從頁面文字產生）
 │   ├── cold_read.py                冷讀紀錄檢查
 │   ├── lecture_video.py            錄影 → 頁碼時間軸＋關鍵畫面
+│   ├── fonts.py                    可變字型切成固定字重給 matplotlib
 │   └── assets/notes.css            頁面樣式
 ├── demo/osc-waves/                虛構示範課「振動與波」
 │   ├── course.json                 章節、來源、更新與冷讀紀錄
@@ -68,7 +69,7 @@ flowchart LR
 | numpy、Pillow | `lecture_video.py`、示範素材 | 錄影工具無法執行 |
 | pandoc（測過 3.9） | 建頁；放 PATH 或設 `PANDOC=<路徑>` | `notes_build.py` 結束並說明；`run_controls.py` 的建頁對照標 SKIP |
 | ffmpeg（測過 8.1） | 錄影工具、重產合成錄影 | 錄影對照標 SKIP |
-| matplotlib | 重產示範素材、`flow.py`、`shoot.py` | 只影響重產 |
+| matplotlib、fontTools | 重產示範素材、`flow.py`、`shoot.py`；fontTools 切固定字重（`tools/fonts.py`） | 只影響重產 |
 | playwright（Python，裝好 Chromium） | `shoot.py` 截圖 | 只影響 README 圖 |
 | 中文字型 Noto Sans TC / Noto Serif TC（OFL） | 示範素材的字 | `make_sources.py` 結束並說明 |
 
@@ -80,11 +81,11 @@ flowchart LR
 python -X utf8 verify/run_controls.py
 ```
 
-10 組對照，每組都印出「示範頁的值」和「埋了錯之後的值」：
+11 組對照，每組都印出「示範頁的值」和「埋了錯之後的值」：
 
 | 對照 | 示範頁 | 埋的錯 |
 |---|---|---|
-| 四支工具的 `--selftest` | ok | 各自內建的錯例 |
+| 五支工具的 `--selftest` | ok | 各自內建的錯例（fonts：同一個字用最細字重與切出的一般、粗體字重各畫一次，比墨量；沒裝 Noto Sans TC 時標 SKIP） |
 | trace_check | 0 錯 | 不存在的頁碼、拿掉一段的標籤、改壞一條引句 |
 | 重算 | 0 區塊不同 | 在 ex-2-2 區塊手打 12.5 |
 | cold_read | 0 待修 | 冷讀之後又改內容 |
@@ -101,8 +102,9 @@ python -X utf8 verify/run_controls.py
 - **講義印的答案只拿來比，不拿來算**：重算腳本把講義答案放在獨立的表，算式只用題目給的數據。
 - **整理圖不加任何自己的主張**：關係線只從「後一節寫到前一節定義的式 (n)」來；正文沒寫，圖上就沒有。
 - **錄影只存兩種畫面**：有筆跡的、對不到講義頁的（黑板）。其他時段只寫進 timeline，讀 timeline 比看錄影快。
-- **頁面外觀**：左欄導覽用淺灰底、出處用膠囊形彩色小標籤、勘誤紅框，都是刻意的；顏色同時配文字（「講義 p.3」），不只靠顏色辨識。
-- **手寫字用 Noto Serif TC**：楷書字型看起來更像手寫，但授權不允許嵌進要公開的 PDF／圖片，所以選 OFL 字型。
+- **頁面外觀**：取作者的文章外觀（一個研究網站的 theme 數值，2026-12-02 定）：暖紙色底、鏽紅強調色、全頁只用 Noto Sans TC（不用襯線字）。底紋層用 research-site-shell 的稿紙格線（24 px 方格，SH-26 `--ground-grid`），列印時關掉。例題、公式框、參數卡、表格、圖都放在素色紙板上，格線不會壓在數字底下。正文欄寬 760 px（theme 原本 680 px；這裡有例題表和投影片，放寬）。出處用膠囊形彩色小標籤、勘誤紅框；顏色同時配文字（「講義 p.3」），不只靠顏色辨識。
+- **字型一律 Noto Sans TC**：系統裡的 Noto 多半只裝了可變字型 (variable font)，matplotlib 會把它畫成最細字重、粗體也無效。`tools/fonts.py` 先用 fontTools 切出 400／700 兩個固定字重再交給 matplotlib（`make_sources.py`、`flow.py` 都用它）；Pillow 直接設字重軸。
+- **手寫字用 Noto Serif TC**：讓「手寫」和印刷字看得出差別。楷書字型更像手寫，但常見的楷書授權不允許嵌進要公開的 PDF／圖片，所以選 OFL 字型。
 
 ## 限制
 

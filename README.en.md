@@ -75,7 +75,7 @@ python -X utf8 verify/run_controls.py
 python -X utf8 tools/notes_build.py demo/osc-waves
 ```
 
-**Needs:** Python 3.12 (tested) with `numpy` and `Pillow`; pandoc to build pages; ffmpeg for screen recordings; `matplotlib` to regenerate the demo sources; `playwright` for screenshots. No API key; nothing leaves your machine. Transcripts come from [local-transcript-kit](https://github.com/WizerdBaChe/local-transcript-kit).
+**Needs:** Python 3.12 (tested) with `numpy` and `Pillow`; pandoc to build pages; ffmpeg for screen recordings; `matplotlib`, `fontTools` and the Noto Sans TC font to regenerate the demo sources; `playwright` for screenshots. No API key; nothing leaves your machine. Transcripts come from [local-transcript-kit](https://github.com/WizerdBaChe/local-transcript-kit).
 
 ## You want... read...
 

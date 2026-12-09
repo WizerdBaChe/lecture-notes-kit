@@ -14,7 +14,7 @@
 - What is machine-checked and what is process only is listed per rule in `docs/EVIDENCE.md` (enforcement map).
   The checks confirm that sources are cited and that numbers match a recompute; they do not confirm that a
   derivation is right.
-- `verify/controls_run.txt` is a recorded run of `verify/run_controls.py` (10 two-sided controls, all ok on the
+- `verify/controls_run.txt` is a recorded run of `verify/run_controls.py` (11 two-sided controls, all ok on the
   author machine); `verify/fresh_clone_run.txt` is the same from a fresh clone with an empty home folder.
 - `reference-impl/_site/` holds byte copies of four files from the author's own notes project that this method
   came from; they are lineage, not the kit's code, and they cite paths that are not shipped.

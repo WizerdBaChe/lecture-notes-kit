@@ -9,14 +9,15 @@ Windows 11, Python 3.12.7, pandoc 3.9, ffmpeg 8.1. Transcript: [`verify/controls
 
 | what | result |
 |---|---|
-| `verify/run_controls.py` | 10 ok, 0 FAIL, 0 SKIP of 10 (each control prints the shipped-demo value and the planted-defect value) |
+| `verify/run_controls.py` | 11 ok, 0 FAIL, 0 SKIP of 11 (each control prints the shipped-demo value and the planted-defect value) |
+| `tools/fonts.py --selftest` | share of dark pixels in one glyph pair: variable file at its default 0.0681, static 400 instance 0.1221, static 700 instance 0.1741 |
 | `tools/trace_check.py` on the demo | 122 source tags, 0 errors; planted defects give `T1 untagged`, `T2 dangling`, `T3 quote` |
 | `demo/osc-waves/_build/ch2_paper.py --check` | 0 blocks differ; a hand-typed `12.5` inside block `ex-2-2` -> 1 block differs, exit 1 |
 | recompute vs handout | example 2.1: ω0 = 20 rad/s, γ = 1 s⁻¹, Q = 10, ωd = 19.97 rad/s, all agree with the handout (tolerance 0.5 %); example 2.2: A = 0.0625 m = 6.25 cm vs printed 12.5 cm -> disagree (the planted printed error) |
 | `tools/cold_read.py` on the demo | 0 findings; a content change dated after the read -> 1 finding |
 | `tools/organizer.py --check` | fresh; a changed 核心 line -> STALE |
 | `tools/notes_build.py --check` | 2 pages, 0 stale; a hand edit in the HTML -> 1 stale |
-| `tools/lecture_video.py` on the 2 min 46 s demo recording | 12 segments, pages p.1-p.10 identified, 2 keyframes (02:19 ink on p.10, 02:37 board); identical to the shipped `timeline.json` |
+| `tools/lecture_video.py` on the 2 min 46 s demo recording | 12 segments, pages p.1-p.10 identified, 2 keyframes (02:19 ink on p.10, 02:37 board); identical to the shipped `timeline.json`. After the slides were redrawn at real font weights (2026-12-10) the 01:56-02:20 segment, p.10 with ink, matches p.10 at 0.77; drawn thin it scored 0.55, at the threshold, and was listed as matching no page |
 | cold read of the demo page | 17 findings by a reader given only the page and its images (an agent sub-session): 16 fixed, 1 answered (recorded in `demo/osc-waves/course.json`) |
 | fresh clone under an empty home | see [`verify/fresh_clone_run.txt`](../verify/fresh_clone_run.txt) |
 
@@ -44,11 +45,11 @@ citations and numbers, not pictures.
 | a textbook page is inside the excerpt that was read | `tools/trace_check.py:114` | T2 dangling against the textbook `*.pages.json` (only pages present in the file count) |
 | a recording time is within the transcript | `tools/trace_check.py:119` | T2 dangling against the last `.srt` cue |
 | a quoted sentence is on the page it cites | `tools/trace_check.py:125` | T3: ledger quote (whitespace-normalised) is a substring of that page's text |
-| numbers in worked examples come from the recompute script | `tools/gen_blocks.py:46`, `demo/osc-waves/_build/ch2_paper.py:121`, called by `tools/notes_build.py:223` | the page's `<!-- gen:... -->` blocks equal what the script writes; exit 1 otherwise |
+| numbers in worked examples come from the recompute script | `tools/gen_blocks.py:46`, `demo/osc-waves/_build/ch2_paper.py:121`, called by `tools/notes_build.py:231` | the page's `<!-- gen:... -->` blocks equal what the script writes; exit 1 otherwise |
 | recomputed values are compared with the printed answers | `demo/osc-waves/_build/ch2_paper.py:61` | per-value comparison at 0.5 %, marked 一致 / 不一致 in the page |
 | a disagreement gets a 〔勘誤〕 box saying which sources agree | process only | nothing checks that the box exists or what it says |
 | organizer figures match the page text | `tools/organizer.py:254`, called by `tools/notes_build.py:162`; `--check` exit at `tools/organizer.py:293` | figures regenerated from the text; stale blocks reported |
-| built HTML is what the builder writes (no hand edits) | `tools/notes_build.py:207` | `--check` compares every page with a fresh build |
+| built HTML is what the builder writes (no hand edits) | `tools/notes_build.py:214` | `--check` compares every page with a fresh build |
 | a cold read is newer than the last content change | `tools/cold_read.py:52` | record dates and times in `course.json` |
 | every cold-read finding is fixed or answered | `tools/cold_read.py:54` | `fixed + answered >= findings` |
 | the cold reader had not seen the sources | process only | the tool reads the record; it cannot tell whether a read happened or what the reader saw |

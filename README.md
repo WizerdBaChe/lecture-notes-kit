@@ -108,7 +108,7 @@ python -X utf8 tools/notes_build.py demo/osc-waves
 
 第三行跑所有工具的正反對照；第四行重建示範頁（需要 [pandoc](https://pandoc.org/)）。
 
-**需要什麼**：Python 3.12（測過）＋ `numpy`、`Pillow`；建頁要 pandoc；錄影對頁要 ffmpeg；重產示範素材要 `matplotlib`；截圖要 `playwright`。不需要任何 API key，資料不離開你的電腦。逐字稿用 [local-transcript-kit](https://github.com/WizerdBaChe/local-transcript-kit) 產生（本 kit 不重做）。
+**需要什麼**：Python 3.12（測過）＋ `numpy`、`Pillow`；建頁要 pandoc；錄影對頁要 ffmpeg；重產示範素材要 `matplotlib`、`fontTools` 和 Noto Sans TC 字型；截圖要 `playwright`。不需要任何 API key，資料不離開你的電腦。逐字稿用 [local-transcript-kit](https://github.com/WizerdBaChe/local-transcript-kit) 產生（本 kit 不重做）。
 
 ## 你想要……就讀……
 

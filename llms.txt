@@ -14,7 +14,7 @@ Pages are Traditional Chinese (the demo course); the method file and tools are E
 ## Read-only route (no command execution)
 
 - [docs/EVIDENCE.md](docs/EVIDENCE.md): measured results and the enforcement map (each rule: code file:line or process only)
-- [verify/controls_run.txt](verify/controls_run.txt): recorded run of the 10 two-sided controls
+- [verify/controls_run.txt](verify/controls_run.txt): recorded run of the 11 two-sided controls
 - [verify/fresh_clone_run.txt](verify/fresh_clone_run.txt): the same from a fresh clone under an empty home
 - [demo/osc-waves/CH2/CH2_notes.md](demo/osc-waves/CH2/CH2_notes.md): the finished demo page (source)
 - [demo/osc-waves/course.json](demo/osc-waves/course.json): chapter record incl. the cold read (17 findings, 16 fixed, 1 answered)
