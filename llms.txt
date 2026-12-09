@@ -1,0 +1,42 @@
+# lecture-notes-kit
+
+> A method and small Python tools that turn one lecture (handout PDF, recording transcript, optional screen recording, handwriting on the handout, textbook) into review notes where every paragraph names its source page or timestamp, worked-example numbers are recomputed by a script and compared with the handout, and a reader without the sources cold-reads the page. Ships a complete invented demo course. Release v0.1.0: https://github.com/WizerdBaChe/lecture-notes-kit/tree/v0.1.0
+
+Pages are Traditional Chinese (the demo course); the method file and tools are English.
+
+## Start here
+
+- [README (zh-TW)](README.md): what it does, pictures of the demo page
+- [README (English)](README.en.md)
+- [AGENTS.md](AGENTS.md): facts about the repo, then reading order and install table
+- [skill/SKILL.md](skill/SKILL.md): the method, steps 0-7
+
+## Read-only route (no command execution)
+
+- [docs/EVIDENCE.md](docs/EVIDENCE.md): measured results and the enforcement map (each rule: code file:line or process only)
+- [verify/controls_run.txt](verify/controls_run.txt): recorded run of the 10 two-sided controls
+- [verify/fresh_clone_run.txt](verify/fresh_clone_run.txt): the same from a fresh clone under an empty home
+- [demo/osc-waves/CH2/CH2_notes.md](demo/osc-waves/CH2/CH2_notes.md): the finished demo page (source)
+- [demo/osc-waves/course.json](demo/osc-waves/course.json): chapter record incl. the cold read (17 findings, 16 fixed, 1 answered)
+- [demo/osc-waves/CH2/recording/timeline/timeline.md](demo/osc-waves/CH2/recording/timeline/timeline.md): screen-recording timeline
+- [docs/assets/shots/README.md](docs/assets/shots/README.md): screenshots of the demo page with what each shows
+
+## Tools
+
+- [tools/notes_build.py](tools/notes_build.py): build HTML with pandoc, then run all checks
+- [tools/trace_check.py](tools/trace_check.py): source-tag checks T1-T3
+- [tools/gen_blocks.py](tools/gen_blocks.py): generated-block writer used by recompute scripts
+- [tools/organizer.py](tools/organizer.py): organizer figures from the page text
+- [tools/cold_read.py](tools/cold_read.py): cold-read record check
+- [tools/lecture_video.py](tools/lecture_video.py): screen recording -> page timeline and keyframes
+
+## Builders
+
+- [docs/DEVELOPER.md](docs/DEVELOPER.md): structure, environment, verification, limits (zh-TW)
+- [docs/BUILD-SPEC.md](docs/BUILD-SPEC.md): what this repo contains and how it is cut from its origin
+- [CHANGELOG.md](CHANGELOG.md)
+
+## Optional
+
+- [reference-impl/_site/](reference-impl/_site/): byte copies of four origin files (lineage, not runnable here)
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
