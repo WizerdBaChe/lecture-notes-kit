@@ -61,7 +61,12 @@ def static_family(family: str, weights: tuple[int, ...] = (400, 700)) -> str | N
 
 
 def selftest() -> int:
-    import matplotlib
+    try:                                      # optional: needed only to regenerate the demo sources
+        import matplotlib
+        import fontTools  # noqa: F401
+    except ImportError as e:
+        print(f"selftest: SKIP {e.name} not installed (needed only to regenerate the demo sources)")
+        return 0
     matplotlib.use("Agg")
     import numpy as np
     from matplotlib import font_manager
