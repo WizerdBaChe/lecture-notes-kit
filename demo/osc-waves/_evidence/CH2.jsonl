@@ -1,0 +1,11 @@
+{"id": "CH2-L01", "claim": "講義定義 γ = b/2m", "src": "handout", "page": 3, "quote": "γ = b/2m"}
+{"id": "CH2-L02", "claim": "講義 p.3 的手寫", "src": "handout", "page": 3, "quote": "[手寫] γ = b/2m ！不是 b/m"}
+{"id": "CH2-L03", "claim": "例題 2-1 的已知", "src": "handout", "page": 7, "quote": "m = 0.20 kg，k = 80 N/m，b = 0.40 kg/s"}
+{"id": "CH2-L04", "claim": "例題 2-1 講義印的答案", "src": "handout", "page": 7, "quote": "Q = 10，ωd ≈ 19.97 rad/s"}
+{"id": "CH2-L05", "claim": "例題 2-2 的外力", "src": "handout", "page": 10, "quote": "外力 F0 = 0.50 N，ω = ω0"}
+{"id": "CH2-L06", "claim": "例題 2-2 講義印的答案（勘誤對象）", "src": "handout", "page": 10, "quote": "A = F0 / (mγω0) = 12.5 cm"}
+{"id": "CH2-L07", "claim": "講義 p.10 的手寫", "src": "handout", "page": 10, "quote": "[手寫] ？跟 p.8 的式子對不起來"}
+{"id": "CH2-L08", "claim": "原文書定義 γ = b/2m", "src": "textbook", "page": 41, "quote": "It is convenient to write gamma = b/2m and omega0 = sqrt(k/m)"}
+{"id": "CH2-L09", "claim": "原文書 Q 的弱阻尼形式", "src": "textbook", "page": 42, "quote": "For light damping Q = omega0 / (2 gamma)."}
+{"id": "CH2-L10", "claim": "原文書共振振幅有 2（勘誤依據）", "src": "textbook", "page": 43, "quote": "At omega = omega0 this gives A = F0 / (2 m gamma omega0) = Q F0 / k."}
+{"id": "CH2-L11", "claim": "原文書峰位置略低於 ω0", "src": "textbook", "page": 44, "quote": "The amplitude peak sits at omega_r = sqrt(omega0^2 - 2 gamma^2), slightly below omega0;"}

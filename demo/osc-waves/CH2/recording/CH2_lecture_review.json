@@ -1,0 +1,27 @@
+{
+ "note": "INVENTED demo data in the shape of a transcript review: spans a transcriber flags as possibly misheard. Produce real ones with local-transcript-kit (glossary from the handout's terms).",
+ "transcript": "CH2_lecture.srt",
+ "flags": [
+  {
+   "cue": 5,
+   "heard": "組泥",
+   "likely": "阻尼",
+   "signal": "glossary-near-sound",
+   "note": "handout glossary term 阻尼; near-sound spelling"
+  },
+  {
+   "cue": 7,
+   "heard": "品質銀子",
+   "likely": "品質因子",
+   "signal": "glossary-near-sound",
+   "note": "handout glossary term 品質因子"
+  },
+  {
+   "cue": 10,
+   "heard": "公正峰",
+   "likely": "共振峰",
+   "signal": "glossary-near-sound",
+   "note": "handout glossary term 共振"
+  }
+ ]
+}

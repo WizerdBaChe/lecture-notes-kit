@@ -1,0 +1,26 @@
+{
+  "title": "振動與波（示範用虛構課程）",
+  "subtitle": "lecture-notes-kit 的示範：一門不存在的課，第 2 講整理成對回講義頁的複習筆記。講義、錄音、原文書都是虛構的。",
+  "chapters": [
+    {
+      "id": "CH2",
+      "short": "阻尼與受迫振盪",
+      "md": "CH2/CH2_notes.md",
+      "handout": "CH2/handout/CH2_handout.pages.json",
+      "handout_pdf": "CH2/handout/CH2_handout.pdf",
+      "textbook": "CH2/textbook/textbook_excerpt.pages.json",
+      "transcript": "CH2/recording/CH2_lecture.srt",
+      "recompute": "_build/ch2_paper.py",
+      "status": "done",
+      "updates": [
+        {"date": "2026-12-10", "time": "10:00", "kind": "內容", "what": "初版：四節、兩個例題、勘誤一處、整理圖"}
+      ],
+      "cold_read": [
+        {"date": "2026-12-10", "time": "12:00", "reader": "claude-sonnet (agent sub-session, no other context)",
+         "lacked": "handout PDF, handout page text, lecture transcript, textbook excerpt, build scripts; read only CH2_notes.md and the images it embeds",
+         "findings": 17, "fixed": 16, "answered": 1,
+         "note": "answered: 'the right rail with per-source counts is not on the page' -- the reader read the .md; the rail is built into the HTML page (notes_build.py). Fixed include two defects the build could not see: the recording keyframes drew CJK glyphs as tofu boxes and the ink circle missed the printed answer (make_sources.py font lookup and coordinates)."}
+      ]
+    }
+  ]
+}

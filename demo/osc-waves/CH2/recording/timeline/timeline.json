@@ -1,0 +1,165 @@
+{
+ "video": "CH2_lecture.mp4",
+ "duration": 166.0,
+ "pages_dir": "pages",
+ "segments": [
+  {
+   "start": 0,
+   "end": 8,
+   "page": 1,
+   "score": 0.999,
+   "lead": 0.71,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "好，我們今天上第二講，阻尼跟受迫振盪。"
+   ],
+   "key": null
+  },
+  {
+   "start": 8,
+   "end": 16,
+   "page": 2,
+   "score": 0.999,
+   "lead": 0.294,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "今天四個部分：運動方程、三種阻尼、能量跟 Q，最後是共振。"
+   ],
+   "key": null
+  },
+  {
+   "start": 16,
+   "end": 32,
+   "page": 3,
+   "score": 0.999,
+   "lead": 0.227,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "彈簧振子加一個跟速度成正比的阻力，這個 b 就是阻尼係數。",
+    "注意這裡 gamma 我定義成 b 除以 2m，這樣後面式子比較乾淨。"
+   ],
+   "key": null
+  },
+  {
+   "start": 32,
+   "end": 46,
+   "page": 4,
+   "score": 0.998,
+   "lead": 0.39,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "試解 e 的 st 次方，根號裡面正負決定是哪一種，組泥小的時候會一邊振一邊衰減。"
+   ],
+   "key": null
+  },
+  {
+   "start": 46,
+   "end": 58,
+   "page": 5,
+   "score": 0.998,
+   "lead": 0.393,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "欠阻尼的頻率 omega d 比 omega 0 小一點點，包絡線是 e 的負 gamma t。"
+   ],
+   "key": null
+  },
+  {
+   "start": 58,
+   "end": 74,
+   "page": 6,
+   "score": 0.999,
+   "lead": 0.229,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "能量是振幅平方，所以衰減率是兩倍的 gamma，品質銀子 Q 就是 omega 0 除以 2 gamma。"
+   ],
+   "key": null
+  },
+  {
+   "start": 74,
+   "end": 88,
+   "page": 7,
+   "score": 0.998,
+   "lead": 0.173,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "例題 2-1 大家自己算一下，omega 0 是 20，Q 是 10。"
+   ],
+   "key": null
+  },
+  {
+   "start": 88,
+   "end": 104,
+   "page": 8,
+   "score": 0.999,
+   "lead": 0.368,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "受迫的時候，等很久之後只剩穩態，振幅 A 是這個式子，分母有兩項。"
+   ],
+   "key": null
+  },
+  {
+   "start": 104,
+   "end": 116,
+   "page": 9,
+   "score": 0.998,
+   "lead": 0.629,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "Q 越大公正峰越尖，半高寬大約是 omega 0 除以 Q。"
+   ],
+   "key": null
+  },
+  {
+   "start": 116,
+   "end": 140,
+   "page": null,
+   "score": 0.549,
+   "lead": 0.005,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "好，例題 2-2，omega 等於 omega 0，代進去分母只剩 2 gamma omega 0。",
+    "所以講義這邊少了一個 2，答案應該是 6.25 公分，不是 12.5。"
+   ],
+   "key": "key_0219.png"
+  },
+  {
+   "start": 140,
+   "end": 158,
+   "page": null,
+   "score": 0.093,
+   "lead": 0.093,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "我在黑板上寫一次：A 等於 F0 除以 2 m gamma omega 0，也就是 Q 乘 F0 除以 k。"
+   ],
+   "key": "key_0237.png"
+  },
+  {
+   "start": 158,
+   "end": 166,
+   "page": 10,
+   "score": 0.998,
+   "lead": 0.176,
+   "ink": 0.0,
+   "ink_drawn": false,
+   "said": [
+    "回到講義，這題大家把答案改掉。"
+   ],
+   "key": null
+  }
+ ]
+}
