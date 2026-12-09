@@ -15,10 +15,19 @@ from matplotlib import font_manager  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "flow.png"
-# a static-weight face first: matplotlib opens a variable font (Noto Sans TC VF) at its thinnest instance
-FONT = next((c for c in ["Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC"]
-             if c in {f.name for f in font_manager.fontManager.ttflist}), "DejaVu Sans")
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+import fonts  # noqa: E402
+
+# Noto Sans TC (OFL), the kit's one text face; fonts.static_family cuts real 400/700 instances out of the variable
+# file, which matplotlib would otherwise open at Thin
+FONT = fonts.static_family("Noto Sans TC") or next(
+    (c for c in ["Noto Sans CJK TC", "Source Han Sans TC"] if c in {f.name for f in font_manager.fontManager.ttflist}),
+    "DejaVu Sans")
 plt.rcParams["font.family"] = [FONT, "DejaVu Sans"]
+# the page palette (tools/assets/notes.css :root), so the README picture and the demo page read as one look
+C = {"paper": "#F3EEE2", "plate": "#FAF7EF", "ink": "#23211C", "ink2": "#47433A", "muted": "#6B6355",
+     "accent": "#9B4332", "guard": "#3F5A78"}
 
 STEPS = [  # (SKILL.md step, title, what, guarded by)
     ("1", "讀講義與手寫", "每處手寫都寫出指什麼\n錄音轉寫標出可能聽錯", "local-transcript-kit"),
@@ -41,17 +50,17 @@ def main():
     for i, (step, title, what, guard) in enumerate(STEPS):
         x = x0 + i * (w + gap)
         ax.add_patch(FancyBboxPatch((x, 1.15), w, 2.55, boxstyle="round,pad=0.02,rounding_size=0.12",
-                                    fc="#f7fafc", ec="#2b5d8a", lw=1.4))
-        ax.text(x + 0.14, 3.43, f"步驟 {step}", fontsize=10, color="#7a858e")
-        ax.text(x + 0.14, 3.0, title, fontsize=12.5, color="#1c2733", weight="bold", va="center")
-        ax.text(x + 0.14, 2.2, what, fontsize=10.5, color="#4a5661", va="center", linespacing=1.6)
-        ax.text(x + w / 2, 0.82, guard, fontsize=9, color="#3a6b2f", ha="center", va="center")
+                                    fc=C["plate"], ec=C["accent"], lw=1.4))
+        ax.text(x + 0.14, 3.43, f"步驟 {step}", fontsize=10, color=C["muted"])
+        ax.text(x + 0.14, 3.0, title, fontsize=12.5, color=C["ink"], weight="bold", va="center")
+        ax.text(x + 0.14, 2.2, what, fontsize=10.5, color=C["ink2"], va="center", linespacing=1.6)
+        ax.text(x + w / 2, 0.82, guard, fontsize=9, color=C["guard"], ha="center", va="center")
         if i < n - 1:
             ax.annotate("", xy=(x + w + gap - 0.02, 2.4), xytext=(x + w + 0.02, 2.4),
-                        arrowprops=dict(arrowstyle="-|>", color="#2b5d8a", lw=1.4))
+                        arrowprops=dict(arrowstyle="-|>", color=C["accent"], lw=1.4))
     ax.text(0.3, 4.25, "上課錄音＋講義 → 對回講義頁的複習筆記：七步，每一步下面是負責它的檔案或檢查",
-            fontsize=13, color="#1c2733", weight="bold")
-    fig.savefig(OUT, dpi=110, facecolor="white")
+            fontsize=13, color=C["ink"], weight="bold")
+    fig.savefig(OUT, dpi=110, facecolor=C["paper"])
 
 
 if __name__ == "__main__":

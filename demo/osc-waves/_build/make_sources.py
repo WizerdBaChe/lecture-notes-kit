@@ -58,10 +58,14 @@ def pick_font(cands):
     return None
 
 
+sys.path.insert(0, str(HERE.parents[2] / "tools"))
+import fonts  # noqa: E402  (a variable Noto opens at Thin in matplotlib: cut static 400/700 instances first)
+
 SANS = pick_font(FONT_CANDIDATES)
 HAND = pick_font(HAND_CANDIDATES) or SANS
 if SANS is None:
     sys.exit("make_sources: no CJK font found; install Noto Sans TC (OFL) or edit FONT_CANDIDATES")
+fonts.static_family(SANS)
 plt.rcParams["font.family"] = [SANS, "DejaVu Sans"]
 plt.rcParams["mathtext.fontset"] = "cm"
 plt.rcParams["axes.unicode_minus"] = False

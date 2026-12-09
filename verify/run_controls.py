@@ -64,9 +64,12 @@ def main() -> int:
     md_rel = Path("demo/osc-waves/CH2/CH2_notes.md")
 
     # 1. tool selftests (each is itself two-sided: planted defects fire, clean input passes)
-    for tool in ("trace_check", "cold_read", "organizer", "lecture_video"):
+    for tool in ("trace_check", "cold_read", "organizer", "lecture_video", "fonts"):
         rc, out = run([REPO / "tools" / f"{tool}.py", "--selftest"])
-        record(f"selftest {tool}", rc == 0 and "FAIL" not in out, last(out))
+        if "SKIP" in last(out):
+            skip(f"selftest {tool}", last(out))
+        else:
+            record(f"selftest {tool}", rc == 0 and "FAIL" not in out, last(out))
 
     # 2. trace_check: shipped demo clean; a dangling page, an untagged paragraph and a wrong ledger quote fire
     rc0, out0 = run([REPO / "tools" / "trace_check.py", demo])
