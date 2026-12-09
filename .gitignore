@@ -1,0 +1,32 @@
+# .gitignore born classified -- started from the maintainer's classified ignore template.
+
+# python caches and build output
+# class: regenerable
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+
+# OS and editor droppings
+# class: regenerable
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# credentials and local environment
+# class: secret
+.env
+.env.*
+
+# debug and run logs
+# class: regenerable
+# kind: log
+*.log
+
+# scratch output of verify/run_controls.py and the video segmenter's sampling (never committed)
+# class: regenerable
+_scratch/

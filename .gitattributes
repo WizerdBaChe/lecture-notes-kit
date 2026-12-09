@@ -1,0 +1,9 @@
+# Repo-authored files are read by agents and Python on any platform: LF.
+* text=auto eol=lf
+# reference-impl/ is a byte copy of the origin (docs/BUILD-SPEC.md section 9); git must not convert it.
+reference-impl/** -text
+*.png binary
+*.pdf binary
+*.mp4 binary
+*.zip binary
+*.woff2 binary
