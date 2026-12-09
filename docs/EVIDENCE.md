@@ -53,7 +53,7 @@ citations and numbers, not pictures.
 | a cold read is newer than the last content change | `tools/cold_read.py:52` | record dates and times in `course.json` |
 | every cold-read finding is fixed or answered | `tools/cold_read.py:54` | `fixed + answered >= findings` |
 | the cold reader had not seen the sources | process only | the tool reads the record; it cannot tell whether a read happened or what the reader saw |
-| screen-recording keyframes only where ink was drawn or no handout page was shown | `tools/lecture_video.py:164` | ink fraction >= `INK_MIN` or no page match |
+| screen-recording keyframes only where ink was drawn or no handout page was shown | `tools/lecture_video.py:165` | ink fraction >= `INK_MIN` or no page match |
 | handwriting is transcribed, unreadable marks quoted and tagged | process only | |
 | one handout version per chapter | process only | |
 | original figure first, then described in words | process only | |

@@ -122,7 +122,7 @@ python -X utf8 tools/notes_build.py demo/osc-waves
 
 ## 新增
 
-- **v0.1.0**（2026-12-10）：第一版。做法八步（0–7）、六支工具、虛構示範課一章（含勘誤一處、冷讀 17 處的紀錄）。見 [CHANGELOG](CHANGELOG.md)。
+- **v0.1.0**（2026-12-10）：第一版。做法八步（0–7）、六支工具加一個字型輔助（`fonts.py`）、虛構示範課一章（含勘誤一處、冷讀 17 處的紀錄）。見 [CHANGELOG](CHANGELOG.md)。
 
 ## 限制
 

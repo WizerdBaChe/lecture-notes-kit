@@ -99,7 +99,8 @@ def page_thumbs(pages_dir: Path) -> dict[int, np.ndarray]:
 def segments(frames: np.ndarray) -> list[tuple[int, int]]:
     """[start, end) second ranges split where consecutive samples differ by more than CUT on average, or where
     more than CUT_FRAC of the pixels changed (a white slide replaced by another white slide moves the mean
-    by only 1.5-4 levels; measured on the demo recording, docs/EVIDENCE.md)."""
+    by only 1.5-4 levels; measured once on the first demo recording while building this, not kept as a record;
+    the recorded basis is the changed-pixel share in docs/EVIDENCE.md)."""
     dd = np.abs(np.diff(frames.astype(np.int16), axis=0))
     mean, frac = dd.mean(axis=(1, 2)), (dd > SAMPLE_PIX).mean(axis=(1, 2))
     cuts = [0] + [i + 1 for i in range(len(dd)) if mean[i] > CUT or frac[i] > CUT_FRAC] + [len(frames)]

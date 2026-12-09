@@ -89,7 +89,7 @@ python -X utf8 tools/notes_build.py demo/osc-waves
 
 ## What's new
 
-- **v0.1.0** (2026-12-10): first version. Method steps 0-7, six tools, one invented demo chapter (one erratum, a recorded cold read with 17 findings). See [CHANGELOG](CHANGELOG.md).
+- **v0.1.0** (2026-12-10): first version. Method steps 0-7, six tools plus a font helper (`fonts.py`), one invented demo chapter (one erratum, a recorded cold read with 17 findings). See [CHANGELOG](CHANGELOG.md).
 
 ## Limits
 

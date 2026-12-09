@@ -27,7 +27,7 @@ The HTML pages reference fonts by name only; no font file is shipped.
 | numpy | BSD-3-Clause | `tools/lecture_video.py`, demo build |
 | Pillow | MIT-CMU (HPND) | `tools/lecture_video.py`, demo build, `docs/assets/shoot.py` |
 | matplotlib | matplotlib licence (PSF-based) | demo build, `docs/assets/flow.py`, `docs/assets/shoot.py` |
-| fontTools | MIT | `tools/fonts.py` (static instances of a variable font) |
+| fontTools | MIT | `tools/fonts.py` (static instances of a variable font; it also uses matplotlib, above) |
 | playwright (Python) | Apache-2.0 | `docs/assets/shoot.py` |
 
 Versions used on the author machine (2026-12-10): Python 3.12.7, numpy 2.2.6, Pillow 12.3.0, matplotlib 3.11.1,
