@@ -48,10 +48,15 @@ def main(only: str | None = None) -> None:
             pg.add_style_tag(content="main > section.level2{content-visibility:visible !important}"
                                      "html{scroll-behavior:auto !important}")
             pg.wait_for_timeout(300)
-            el = pg.locator(sel).first
             if mode == "element":
-                el.scroll_into_view_if_needed()
-                el.screenshot(path=str(SHOTS / f"{name}.png"))
+                # the element's box plus a margin, in page coordinates, so a block that starts at the column edge
+                # is not cut and a strip of the page ground shows around it
+                r = pg.evaluate("s => {const b = document.querySelector(s).getBoundingClientRect();"
+                                " return [b.x + scrollX, b.y + scrollY, b.width, b.height]}", sel)
+                pad = 16
+                pg.screenshot(path=str(SHOTS / f"{name}.png"), full_page=True,
+                              clip={"x": max(0, r[0] - pad), "y": max(0, r[1] - pad),
+                                    "width": r[2] + 2 * pad, "height": r[3] + 2 * pad})
             else:
                 pg.evaluate("s => document.querySelector(s).scrollIntoView({block: 'start'})", sel)
                 pg.wait_for_timeout(200)
@@ -84,9 +89,15 @@ def compose_hero() -> None:
             pass
         return f
     W, H = 1800, 1100
-    img = Image.new("RGB", (W, H), (251, 250, 247))
+    # the page look (tools/assets/notes.css): warm paper with the 24 px manuscript grid at the page's opacity
+    # (--line over --bg at .55), rust accent for the output, slate for the inputs
+    img = Image.new("RGB", (W, H), (243, 238, 226))
     d = ImageDraw.Draw(img)
-    ink, mute, accent, red = (28, 39, 51), (110, 120, 128), (43, 93, 138), (176, 58, 46)
+    for g in range(0, max(W, H), 24):
+        d.line((g, 0, g, H), fill=(226, 219, 202))
+        d.line((0, g, W, g), fill=(226, 219, 202))
+    ink, mute, accent, red = (35, 33, 28), (107, 99, 85), (63, 90, 120), (155, 67, 50)
+    frame = (191, 179, 155)
     d.text((60, 40), "講義、錄音、原文書  →  每一句都對回來源的複習筆記", fill=ink, font=font(40, 700))
     d.text((60, 100), "lecture-notes-kit 示範課（虛構）：例題 2-2 講義印錯，三個來源在筆記裡對齊成一個勘誤",
            fill=mute, font=font(24, 400))
@@ -97,7 +108,7 @@ def compose_hero() -> None:
         im = im.copy()
         im.thumbnail((lw, h))
         img.paste(im, (lx, y + 36))
-        d.rectangle((lx, y + 36, lx + im.width, y + 36 + im.height), outline=(210, 214, 218), width=1)
+        d.rectangle((lx, y + 36, lx + im.width, y + 36 + im.height), outline=frame, width=1)
         return y + 36 + im.height + 26
     y = panel(top, "輸入 1　講義 p.10（印的答案 12.5 cm，頁邊有課後手寫）",
               Image.open(ch / "handout" / "pages" / "p10_annotated.png").convert("RGB"), 300)
@@ -119,15 +130,17 @@ def compose_hero() -> None:
     panel(y, "輸入 3　原文書 p.43（式 3.19 有 2）", book, 190)
     # arrow
     ax = lx + lw + 30
-    d.polygon([(ax, 560), (ax + 46, 590), (ax, 620)], fill=accent)
+    d.polygon([(ax, 560), (ax + 46, 590), (ax, 620)], fill=red)
     # output
     out = Image.open(SHOTS / "example_2_2.png").convert("RGB")
     ox = ax + 80
-    d.text((ox, top), "輸出　筆記頁：重算、錄影畫面、勘誤框，每句帶出處標籤", fill=red, font=font(22, 600))
+    label, f22 = "輸出　筆記頁：重算、錄影畫面、勘誤框，每句帶出處標籤", font(22, 600)
+    d.text((ox, top), label, fill=red, font=f22)
     out.thumbnail((W - ox - 50, H - top - 70))
     img.paste(out, (ox, top + 36))
-    d.rectangle((ox, top + 36, ox + out.width, top + 36 + out.height), outline=(210, 214, 218), width=1)
-    img.crop((0, 0, max(1240, ox + out.width + 60), H)).save(OUT / "hero.png")
+    d.rectangle((ox, top + 36, ox + out.width, top + 36 + out.height), outline=frame, width=1)
+    right = max(1240, ox + out.width + 60, ox + int(d.textlength(label, font=f22)) + 40)   # the label never cut
+    img.crop((0, 0, min(W, right), H)).save(OUT / "hero.png")
 
 
 if __name__ == "__main__":
