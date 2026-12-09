@@ -1,0 +1,11 @@
+# Origin paths that shipped text cites but this repository does not ship. One path per line, a tab, a reason class.
+# Paths only, no content. Produced by the maintainer's path census against the origin (the author's notes project
+# @ 3f700d8, 2026-12-10).
+# Reason classes:
+#   origin-history  a document of the origin project cited by a byte-copied file in reference-impl/; the kit's own
+#                   method text is skill/SKILL.md
+#   example         a made-up path inside a test string of a byte-copied file (organizer_figs.py selftest input);
+#                   no such file exists anywhere
+
+_site/README.md	origin-history
+../考古/k.md	example
