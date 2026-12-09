@@ -29,8 +29,8 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 
 /* left nav */
-#side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px 28px 24px;border-right:1px solid var(--line);
-  font:var(--meta)/1.6 var(--sans)}
+#side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px 28px 24px;border-right:2px solid var(--line-strong);
+  font:var(--meta)/1.6 var(--sans);background:color-mix(in srgb,var(--plate) 70%,transparent)}
 #side h1{font-size:15px;margin:0 0 14px;color:var(--ink);line-height:1.45}
 #side a{display:block;padding:5px 8px 5px 10px;border-left:2px solid transparent;color:var(--ink2)}
 #side a.l1{font-weight:500}
@@ -45,7 +45,7 @@ main > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
 .pagehead .lead{color:var(--ink2);border-left:3px solid var(--accent);padding:2px 0 2px 16px}
 .pagehead .lead p{margin:.3em 0}
 .pagehead .meta{font:var(--meta) var(--sans);color:var(--mute)}
-main h2{font:700 var(--h2)/1.4 var(--sans);margin:64px 0 18px;padding-top:16px;border-top:1px solid var(--line-strong)}
+main h2{font:700 var(--h2)/1.4 var(--sans);margin:64px 0 18px;padding-top:18px;border-top:3px solid var(--mute)}
 main h3{font:700 var(--h3)/1.5 var(--sans);margin:36px 0 10px;color:var(--ink)}
 main p{margin:0 0 14px}
 main ul,main ol{padding-left:1.4em;margin:0 0 14px}
@@ -111,8 +111,8 @@ a:hover .org-node{fill:var(--accent-soft);stroke:var(--accent)}
 .org-cap{font-size:13px;fill:var(--mute)}
 
 /* right rail */
-#rail{position:sticky;top:0;height:100vh;overflow:auto;padding:30px 20px;border-left:1px solid var(--line);
-  font:var(--meta)/1.6 var(--sans);color:var(--ink2)}
+#rail{position:sticky;top:0;height:100vh;overflow:auto;padding:30px 20px;border-left:2px solid var(--line-strong);
+  font:var(--meta)/1.6 var(--sans);color:var(--ink2);background:color-mix(in srgb,var(--plate) 70%,transparent)}
 #rail h3{font-size:var(--meta);font-weight:700;color:var(--ink);margin:22px 0 8px}
 #rail h3:first-child{margin-top:0}
 #rail ul{list-style:none;padding:0;margin:0}

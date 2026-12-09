@@ -14,7 +14,7 @@
       "status": "done",
       "updates": [
         {"date": "2026-12-10", "time": "10:00", "kind": "內容", "what": "初版：四節、兩個例題、勘誤一處、整理圖"},
-        {"date": "2026-12-10", "time": "13:00", "kind": "外觀", "what": "頁面改為暖紙色＋稿紙格線底、全頁 Noto Sans TC；講義與原文書圖改用 Noto 的一般與粗體字重（原本被畫成最細字重）。文字未改"}
+        {"date": "2026-12-10", "time": "13:00", "kind": "外觀", "what": "頁面改為暖紙色＋稿紙格線底、全頁 Noto Sans TC（手寫也是，改用紅筆粗體）、側欄分隔與換區線加粗；講義與原文書圖改用 Noto 的一般與粗體字重（原本被畫成最細字重）。文字未改"}
       ],
       "cold_read": [
         {"date": "2026-12-10", "time": "12:00", "reader": "claude-sonnet (agent sub-session, no other context)",
