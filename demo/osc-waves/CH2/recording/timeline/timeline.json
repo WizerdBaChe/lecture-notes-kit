@@ -125,8 +125,8 @@
    "start": 116,
    "end": 140,
    "page": 10,
-   "score": 0.765,
-   "lead": 0.058,
+   "score": 0.769,
+   "lead": 0.048,
    "ink": 0.0094,
    "ink_drawn": true,
    "said": [
@@ -140,7 +140,7 @@
    "end": 158,
    "page": null,
    "score": 0.08,
-   "lead": 0.061,
+   "lead": 0.059,
    "ink": 0.0,
    "ink_drawn": false,
    "said": [

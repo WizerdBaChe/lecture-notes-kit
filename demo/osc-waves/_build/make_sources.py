@@ -44,10 +44,10 @@ DPI = 100
 
 FONT_CANDIDATES = ["Noto Sans TC", "Noto Sans HK", "Noto Sans CJK TC", "Source Han Sans TC", "PingFang TC",
                    "Microsoft JhengHei"]
-# The "handwriting" is drawn in an OFL-licensed serif (THIRD_PARTY_NOTICES.md) so every glyph in the shipped
-# PDF, PNG and MP4 comes from a font whose licence allows it; a Kai (brush) face would look more hand-made but
-# the common ones are licensed only with an operating system.
-HAND_CANDIDATES = ["Noto Serif TC", "Noto Serif HK", "Noto Serif CJK TC", "Source Han Serif TC"]
+# The "handwriting" uses the same OFL face as the print (author ruling 2026-12-10: Noto Sans TC throughout);
+# it reads as handwriting by red ink, a slight tilt and the bold weight, not by a second face. A Kai (brush)
+# face would look more hand-made but the common ones are licensed only with an operating system.
+HAND_CANDIDATES = FONT_CANDIDATES
 
 
 def pick_font(cands):
@@ -204,7 +204,7 @@ def draw_slide(i: int, s: dict, with_hand: bool):
     fig.text(0.06, 0.03, "振動與波（示範用虛構講義）", fontsize=11, color="#8a949c")
     if with_hand:
         for (x, y), txt, rot in s.get("hand", []):
-            fig.text(x, y, txt, fontsize=22, color=RED, rotation=rot, family=[HAND, SANS])
+            fig.text(x, y, txt, fontsize=22, color=RED, rotation=rot, family=[HAND, SANS], weight="bold")
             fig.add_artist(plt.Line2D([x, x + 0.27], [y - 0.02, y - 0.025], color=RED, lw=1.6))
     return fig
 
