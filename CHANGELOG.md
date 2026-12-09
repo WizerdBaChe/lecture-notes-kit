@@ -4,7 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [0.1.0] - 2026-12-10
 
-First version. Not yet tagged or published at the time of writing; the tag `v0.1.0` is cut at release.
+First version, tag `v0.1.0`.
 
 ### Added
 - `skill/SKILL.md`: the method in eight steps (0 set up, 1 read incl. handwriting and screen recording,
