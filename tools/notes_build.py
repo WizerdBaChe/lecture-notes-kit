@@ -115,7 +115,7 @@ def page(course: dict, ch: dict, title: str, lead_html: str, body: str, counts: 
     cr = (f'<p class="rs">冷讀 {reads[-1]["date"]}：找到 {reads[-1]["findings"]} 處、'
           f'已處理 {int(reads[-1].get("fixed", 0)) + int(reads[-1].get("answered", 0))} 處</p>') if reads else \
         '<p class="rs">尚未冷讀</p>'
-    upd = ch["updates"][-1] if ch.get("updates") else None
+    upd = content_update(ch)
     return f"""<!doctype html>
 <html lang="zh-Hant" data-page-class="document-long">
 <head>
@@ -172,11 +172,18 @@ def build_chapter(pd: str, cdir: Path, course: dict, ch: dict, check: bool = Fal
     return out, page(course, ch, title, lead_html, body, counts, up + "_assets/notes.css", up + "index.html")
 
 
+def content_update(ch: dict) -> dict | None:
+    """The newest update a reader is told about: a content change (kind 內容). A look-only change (外觀) is kept
+    in course.json for the record but is not news to the reader."""
+    ups = [u for u in ch.get("updates") or [] if u.get("kind", "內容") == "內容"]
+    return ups[-1] if ups else None
+
+
 def build_index(cdir: Path, course: dict) -> str:
     rows = []
     for ch in course["chapters"]:
         href = Path(ch["md"]).with_suffix(".html").as_posix()
-        upd = ch["updates"][-1]["date"] if ch.get("updates") else ""
+        upd = (content_update(ch) or {}).get("date", "")
         rows.append(f'<div class="card"><div class="cid">{html.escape(ch["id"])}</div><h2><a href="{href}">'
                     f'{html.escape(ch["short"])}</a></h2><p class="rs">{upd}</p></div>')
     return f"""<!doctype html>
