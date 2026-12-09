@@ -1,6 +1,7 @@
-# Fresh-clone run of verify/run_controls.py (author machine, 2026-12-10 01:08)
-# clone: git clone <local repo> <scratch>/fc2/repo at commit 19e06a2
-# home: HOME, USERPROFILE and CLAUDE_CONFIG_DIR all pointed at a new, empty scratch folder (<scratch>/fc2/home);
+# Fresh-clone run of verify/run_controls.py (author machine, 2026-12-10 02:14; an earlier run at 19e06a2,
+# 01:08, printed the same lines)
+# clone: git clone <local repo> <scratch>/fc3/repo at commit 8508d93
+# home: HOME, USERPROFILE and CLAUDE_CONFIG_DIR all pointed at a new, empty scratch folder (<scratch>/fc3/home);
 #       the folder was still empty after all runs (0 entries), and the clone had 0 changed or untracked files.
 # Windows 11, Python 3.12.7 (numpy, Pillow, matplotlib, fontTools installed). Noto Sans TC is a system font, so it
 # is found under an empty home; tools/fonts.py caches its static instances in the system temp folder.

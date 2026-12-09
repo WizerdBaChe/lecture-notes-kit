@@ -1,5 +1,5 @@
 # verify/run_controls.py transcript (author machine)
-# date: 2026-12-10 01:07 local; repo commit 19e06a2
+# date: 2026-12-10 02:14 local; repo commit 8508d93 (same lines as the 01:07 run at 19e06a2)
 # Windows 11, Python 3.12.7, pandoc 3.9 via PANDOC=<path>, ffmpeg 8.1 on PATH, Noto Sans TC installed (variable font)
 # command: python -X utf8 verify/run_controls.py
 [ok] selftest trace_check: selftest: clean page passes -> ok; planted untagged, dangling page, late timestamp and wrong quote all fire -> ['T1 untagged', 'T2 dangling', 'T3 quote'] ok
