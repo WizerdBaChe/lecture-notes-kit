@@ -71,7 +71,7 @@ flowchart LR
 | ffmpeg（測過 8.1） | 錄影工具、重產合成錄影 | 錄影對照標 SKIP |
 | matplotlib、fontTools | 重產示範素材、`flow.py`、`shoot.py`；fontTools 切固定字重（`tools/fonts.py`） | 只影響重產 |
 | playwright（Python，裝好 Chromium） | `shoot.py` 截圖 | 只影響 README 圖 |
-| 中文字型 Noto Sans TC / Noto Serif TC（OFL） | 示範素材的字 | `make_sources.py` 結束並說明 |
+| 中文字型 Noto Sans TC（OFL） | 示範素材的字 | `make_sources.py` 結束並說明 |
 
 不需要 API key，也不連網。
 
@@ -102,9 +102,9 @@ python -X utf8 verify/run_controls.py
 - **講義印的答案只拿來比，不拿來算**：重算腳本把講義答案放在獨立的表，算式只用題目給的數據。
 - **整理圖不加任何自己的主張**：關係線只從「後一節寫到前一節定義的式 (n)」來；正文沒寫，圖上就沒有。
 - **錄影只存兩種畫面**：有筆跡的、對不到講義頁的（黑板）。其他時段只寫進 timeline，讀 timeline 比看錄影快。
-- **頁面外觀**：取作者的文章外觀（一個研究網站的 theme 數值，2026-12-02 定）：暖紙色底、鏽紅強調色、全頁只用 Noto Sans TC（不用襯線字）。底紋層用 research-site-shell 的稿紙格線（24 px 方格，SH-26 `--ground-grid`），列印時關掉。例題、公式框、參數卡、表格、圖都放在素色紙板上，格線不會壓在數字底下。正文欄寬 760 px（theme 原本 680 px；這裡有例題表和投影片，放寬）。出處用膠囊形彩色小標籤、勘誤紅框；顏色同時配文字（「講義 p.3」），不只靠顏色辨識。
+- **頁面外觀**：取作者的文章外觀（一個研究網站的 theme 數值，2026-12-02 定）：暖紙色底、鏽紅強調色、全頁只用 Noto Sans TC（不用襯線字）。左右兩條側欄用較深的 2 px 分隔線加淡紙板底，跟正文的格線分開；每節標題上方的換區線是 3 px 深灰。底紋層用 research-site-shell 的稿紙格線（24 px 方格，SH-26 `--ground-grid`），列印時關掉。例題、公式框、參數卡、表格、圖都放在素色紙板上，格線不會壓在數字底下。正文欄寬 760 px（theme 原本 680 px；這裡有例題表和投影片，放寬）。出處用膠囊形彩色小標籤、勘誤紅框；顏色同時配文字（「講義 p.3」），不只靠顏色辨識。
 - **字型一律 Noto Sans TC**：系統裡的 Noto 多半只裝了可變字型 (variable font)，matplotlib 會把它畫成最細字重、粗體也無效。`tools/fonts.py` 先用 fontTools 切出 400／700 兩個固定字重再交給 matplotlib（`make_sources.py`、`flow.py` 都用它）；Pillow 直接設字重軸。
-- **手寫字用 Noto Serif TC**：讓「手寫」和印刷字看得出差別。楷書字型更像手寫，但常見的楷書授權不允許嵌進要公開的 PDF／圖片，所以選 OFL 字型。
+- **手寫字也用 Noto Sans TC**（作者 2026-12-10 定：全部用 Noto Sans TC）：「手寫」靠紅筆、微微傾斜和粗體跟印刷字區分，不靠另一套字型。楷書字型更像手寫，但常見的楷書授權不允許嵌進要公開的 PDF／圖片。
 
 ## 限制
 

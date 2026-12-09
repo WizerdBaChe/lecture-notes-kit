@@ -7,7 +7,7 @@ fonts embedded or rasterised into the demo files and images, and programs the to
 
 | font | licence | where it appears | how |
 |---|---|---|---|
-| Noto Sans TC, Noto Serif TC (Google, Adobe) | SIL Open Font License 1.1 | `demo/osc-waves/CH2/handout/CH2_handout.pdf`, `textbook/textbook_excerpt.pdf` (subset embedded); every demo PNG, the keyframes and `CH2_lecture.mp4` (rasterised); `docs/assets/hero.png` labels (rasterised) | drawn by matplotlib / Pillow from the font installed on the build machine |
+| Noto Sans TC (Google, Adobe) | SIL Open Font License 1.1 | `demo/osc-waves/CH2/handout/CH2_handout.pdf`, `textbook/textbook_excerpt.pdf` (subset embedded); every demo PNG, the keyframes and `CH2_lecture.mp4` (rasterised); `docs/assets/hero.png` labels (rasterised) | drawn by matplotlib / Pillow from the font installed on the build machine |
 | Computer Modern (cmr10, cmmi10, cmsy10, cmex10; BaKoMa TrueType versions shipped with matplotlib) | BaKoMa fonts licence (free redistribution, as distributed with matplotlib) | math in the demo PDFs and PNGs | matplotlib mathtext, `mathtext.fontset = "cm"` |
 | DejaVu Serif, DejaVu Sans (shipped with matplotlib) | Bitstream Vera / DejaVu licence (free redistribution) | Latin text of the textbook excerpt PDF | matplotlib fallback |
 | fonts of the browser that took the screenshots (the page's CSS asks for Noto Sans TC first) | as above | `docs/assets/shots/*.png` | Chromium (playwright) screenshot |
