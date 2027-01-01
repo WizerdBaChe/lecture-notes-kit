@@ -92,7 +92,7 @@ flowchart LR
 **給 agent（貼給 Claude Code 或其他會讀檔的 agent）：**
 
 ```text
-讀 https://github.com/WizerdBaChe/lecture-notes-kit/tree/v0.1.0 的 AGENTS.md 和 skill/SKILL.md，
+讀 https://github.com/WizerdBaChe/lecture-notes-kit/tree/v0.1.1 的 AGENTS.md 和 skill/SKILL.md，
 照 demo/osc-waves 的形狀，把我這一講（講義 PDF、錄音逐字稿、原文書章節）整理成一章筆記：
 每段標出處、例題寫重算腳本、建置後跑檢查，最後派一個沒看過講義的讀者冷讀並記錄。
 ```
@@ -100,7 +100,7 @@ flowchart LR
 **自己動手：**
 
 ```powershell
-git clone --branch v0.1.0 https://github.com/WizerdBaChe/lecture-notes-kit
+git clone --branch v0.1.1 https://github.com/WizerdBaChe/lecture-notes-kit
 cd lecture-notes-kit
 python -X utf8 verify/run_controls.py
 python -X utf8 tools/notes_build.py demo/osc-waves
@@ -122,6 +122,7 @@ python -X utf8 tools/notes_build.py demo/osc-waves
 
 ## 新增
 
+- **v0.1.1**（2027-01-02）：參考用的原始出圖程式更新：一門課有好幾份考古題頁時，考古卡每一列會寫出來自哪一份。六支工具沒有變。
 - **v0.1.0**（2026-12-10）：第一版。做法八步（0–7）、六支工具加一個字型輔助（`fonts.py`）、虛構示範課一章（含勘誤一處、冷讀 17 處的紀錄）。見 [CHANGELOG](CHANGELOG.md)。
 
 ## 限制

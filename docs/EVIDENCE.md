@@ -1,9 +1,12 @@
 # Evidence
 
 What was measured, where the method comes from, and which rule is enforced by which line of code. Line numbers
-refer to the files as of v0.1.0 and are refreshed at each release.
+refer to the files as of v0.1.1 and are refreshed at each release.
 
 ## Measured (author machine, 2026-12-10)
+
+The controls were run again on 2027-01-02 for v0.1.1, on a fresh clone under an empty home, with the same result; the
+other rows are the 2026-12-10 measurements.
 
 Windows 11, Python 3.12.7, pandoc 3.9, ffmpeg 8.1. Transcript: [`verify/controls_run.txt`](../verify/controls_run.txt).
 

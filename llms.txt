@@ -1,6 +1,6 @@
 # lecture-notes-kit
 
-> A method and small Python tools that turn one lecture (handout PDF, recording transcript, optional screen recording, handwriting on the handout, textbook) into review notes where every paragraph names its source page or timestamp, worked-example numbers are recomputed by a script and compared with the handout, and a reader without the sources cold-reads the page. Ships a complete invented demo course. Release v0.1.0: https://github.com/WizerdBaChe/lecture-notes-kit/tree/v0.1.0
+> A method and small Python tools that turn one lecture (handout PDF, recording transcript, optional screen recording, handwriting on the handout, textbook) into review notes where every paragraph names its source page or timestamp, worked-example numbers are recomputed by a script and compared with the handout, and a reader without the sources cold-reads the page. Ships a complete invented demo course. Release v0.1.1: https://github.com/WizerdBaChe/lecture-notes-kit/tree/v0.1.1
 
 Pages are Traditional Chinese (the demo course); the method file and tools are English.
 

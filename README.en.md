@@ -60,7 +60,7 @@ flowchart LR
 **For an agent (paste into Claude Code or any agent that reads files):**
 
 ```text
-Read AGENTS.md and skill/SKILL.md at https://github.com/WizerdBaChe/lecture-notes-kit/tree/v0.1.0 .
+Read AGENTS.md and skill/SKILL.md at https://github.com/WizerdBaChe/lecture-notes-kit/tree/v0.1.1 .
 Following the shape of demo/osc-waves, turn my lecture (handout PDF, transcript, textbook chapter) into one
 chapter of notes: tag every paragraph, write the recompute script for the examples, build and run the checks,
 then send a reader who has not seen the sources to cold-read the page and record it.
@@ -69,7 +69,7 @@ then send a reader who has not seen the sources to cold-read the page and record
 **By hand:**
 
 ```powershell
-git clone --branch v0.1.0 https://github.com/WizerdBaChe/lecture-notes-kit
+git clone --branch v0.1.1 https://github.com/WizerdBaChe/lecture-notes-kit
 cd lecture-notes-kit
 python -X utf8 verify/run_controls.py
 python -X utf8 tools/notes_build.py demo/osc-waves
@@ -89,6 +89,7 @@ python -X utf8 tools/notes_build.py demo/osc-waves
 
 ## What's new
 
+- **v0.1.1** (2027-01-02): the reference copy of the origin's figure script is updated: when a course has several past-exam pages, each row of the exam card names its page. The six tools are unchanged.
 - **v0.1.0** (2026-12-10): first version. Method steps 0-7, six tools plus a font helper (`fonts.py`), one invented demo chapter (one erratum, a recorded cold read with 17 findings). See [CHANGELOG](CHANGELOG.md).
 
 ## Limits

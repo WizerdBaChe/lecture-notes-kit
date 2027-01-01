@@ -494,7 +494,7 @@ def render_summary(ch, edges, backlinks, exam_page):
     exams = [s for s in secs if exq[s["num"]]]
     if exams or backlinks:
         clauses = " ".join(e for s in exams for e in exq[s["num"]])
-        legend = []
+        legend, many = [], False
         if exams:
             legend.append("各節「往年考過」的句子照本頁原句抄錄")
             if re.search(r"\b1\d\d\b", clauses):
@@ -508,7 +508,10 @@ def render_summary(ch, edges, backlinks, exam_page):
             if re.search(r"考古 §", clauses):
                 legend.append("「考古 §n」是本課程考古頁的第 n 小節")
         if backlinks:
-            legend.append("「考古〈…〉」是本課程考古頁上的小節標題（題號照考古頁），箭頭後是那一題的答案連回本章的地方")
+            # a course with several 考古 pages repeats headings (three pages have a 〈是非題〉), so the row names the page
+            many = len({b["file"] for b in backlinks}) > 1
+            legend.append(("「考古 ○○〈…〉」的○○是哪一份考古頁，〈〉裡" if many else "「考古〈…〉」") +
+                          "是本課程考古頁上的小節標題（題號照考古頁），箭頭後是那一題的答案連回本章的地方")
         out += ["::: {.orgcard .examcard}", f"[{CAPTION_WORD}・本章考古]{{.orgcap}} " + "；".join(legend) + "。", ""]
         for s in exams:
             link = f"[{s['num']} {s['zh']}](#{s['id']})" if s["id"] else f"{s['num']} {s['zh']}"
@@ -527,8 +530,9 @@ def render_summary(ch, edges, backlinks, exam_page):
             item = f"[{label}](#{b['anchor']})"
             if item not in grouped.setdefault(key, []):
                 grouped[key].append(item)
-        for (_, heading), items in grouped.items():
-            out.append(f"- 考古〈{heading}〉→ " + "、".join(items))
+        for (file, heading), items in grouped.items():
+            which = " " + re.sub(r"^考古(?:分析)?_|\.md$", "", file) if many else ""
+            out.append(f"- 考古{which}〈{heading}〉→ " + "、".join(items))
         out += [":::"]
     have = [name for name, cls in (("式子引用關係圖", "{.orgrel}"), ("本章收斂卡", ".takeaway}"), ("本章考古卡", ".examcard}"))
             if any(ln.startswith("::: ") and ln.endswith(cls) for ln in out)]
