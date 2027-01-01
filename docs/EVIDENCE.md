@@ -34,7 +34,7 @@ citations and numbers, not pictures.
 - The method comes from the author's own review notes for university courses (2026), built as a Markdown ->
   HTML site with these checks grown one incident at a time. No course material from that project is in this
   repository; the demo course is invented (`demo/osc-waves/_build/make_sources.py` generates every source).
-- `reference-impl/_site/` holds byte copies of four origin files at origin commit `3f700d8`: `cold_read.py`,
+- `reference-impl/_site/` holds byte copies of four origin files at origin commit `a4b2ddc` (v0.1.0: `3f700d8`): `cold_read.py`,
   `chapter_shape.py`, `organizer_figs.py`, `orgrel_route.mjs`. The kit's tools are rewrites for a standalone
   course folder (no site-wide index, no cut-off date, no archdiag dependency).
 

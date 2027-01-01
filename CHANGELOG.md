@@ -5,9 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 ## [0.1.1] - 2027-01-02
 
 ### Changed
-- `reference-impl/_site/organizer_figs.py` (byte copy of the origin): a course with several past-exam pages now has
-  each row of the chapter's past-exam card name the page it comes from, because such pages repeat headings. A course with one page
-  reads as before. This file is method lineage: no file in `tools/` changed and no control runs it.
+- `reference-impl/_site/organizer_figs.py` (byte copy of the origin): when a chapter is linked from more
+  than one past-exam page, each row of its past-exam card names the page it comes from, because such pages
+  repeat headings. A chapter linked from one page reads as before. This file is method lineage: no file in `tools/` changed and no control runs it.
 
 ## [0.1.0] - 2026-12-10
 

@@ -1,6 +1,6 @@
 # verify/run_controls.py transcript (author machine)
-# date: 2026-12-10 02:21 local; repo commit 8b0fee9 (same lines as the runs at 19e06a2 and 8508d93)
-# Windows 11, Python 3.12.7, pandoc 3.9 via PANDOC=<path>, ffmpeg 8.1 on PATH, Noto Sans TC installed (variable font)
+# date: 2027-01-02; fresh clone at f8a7a45 (v0.1.1 content), empty HOME / USERPROFILE / CLAUDE_CONFIG_DIR
+# Windows 11, Python 3.12.7, pandoc via PANDOC=<path>, ffmpeg on PATH, Noto Sans TC installed
 # command: python -X utf8 verify/run_controls.py
 [ok] selftest trace_check: selftest: clean page passes -> ok; planted untagged, dangling page, late timestamp and wrong quote all fire -> ['T1 untagged', 'T2 dangling', 'T3 quote'] ok
 [ok] selftest cold_read: selftest: 6 cases (4 must fire, 2 must pass) -> ok
@@ -15,11 +15,3 @@
 [ok] video run vs shipped timeline: 12 segments, 2 keyframes; same (start, end, page, key) as shipped timeline.json -> True
 
 run_controls: 11 ok, 0 FAIL, 0 SKIP of 11
-exit 0
-
-# earlier runs (kept, unscrubbed):
-# 2026-12-10 00:3x, before the planted paragraph was moved into a numbered section:
-#   [FAIL] trace_check demo vs planted: ... planted -> exit 1, kinds ['T2 dangling', 'T3 quote']
-# 2026-12-10 01:05, course.json changed after the last build, so the shipped page was stale:
-#   [FAIL] build demo vs hand-edited HTML: demo -> exit 1, notes_build: 2 page(s) checked, 1 stale | planted -> exit 1, ... 1 stale
-#   (same run: the fonts selftest line was overwritten by a matplotlib "findfont" warning; fonts.py now silences it)

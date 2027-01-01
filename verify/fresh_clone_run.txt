@@ -1,3 +1,6 @@
+# v0.1.1, 2027-01-02: fresh clone at f8a7a45 under an empty home, 11 ok, 0 FAIL, 0 SKIP; the output is verify/controls_run.txt.
+# Below: the v0.1.0 runs, the pandoc-less one included (not repeated: no tool changed).
+
 # Fresh-clone run of verify/run_controls.py (author machine, 2026-12-10 02:21; runs 1 and 2 at 19e06a2 and
 # 8508d93 printed the same lines)
 # clone: git clone <local repo> <scratch>/fc4/repo at commit 8b0fee9

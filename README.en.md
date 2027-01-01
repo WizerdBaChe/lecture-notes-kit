@@ -89,7 +89,7 @@ python -X utf8 tools/notes_build.py demo/osc-waves
 
 ## What's new
 
-- **v0.1.1** (2027-01-02): the reference copy of the origin's figure script is updated: when a course has several past-exam pages, each row of the exam card names its page. The six tools are unchanged.
+- **v0.1.1** (2027-01-02): the reference copy of the origin's figure script is updated: when a chapter is linked from several past-exam pages, each row of the exam card names its page. The six tools are unchanged.
 - **v0.1.0** (2026-12-10): first version. Method steps 0-7, six tools plus a font helper (`fonts.py`), one invented demo chapter (one erratum, a recorded cold read with 17 findings). See [CHANGELOG](CHANGELOG.md).
 
 ## Limits

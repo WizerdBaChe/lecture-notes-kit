@@ -59,7 +59,7 @@ and one invented demo course that shows every step on a filled-in page.
 
 ## 7. Origin
 
-Origin root: the author's notes project (`_site/`), commit `3f700d8`. Manifest: `_site/cold_read.py`,
+Origin root: the author's notes project (`_site/`), commit `a4b2ddc` (v0.1.0: `3f700d8`). Manifest: `_site/cold_read.py`,
 `_site/chapter_shape.py`, `_site/organizer_figs.py`, `_site/orgrel_route.mjs`.
 
 ## 8. Versioning

@@ -4,7 +4,7 @@
 
 - A method plus small tools for turning one lecture (handout PDF, recording or transcript, optional screen
   recording, the student's handwriting on the handout, the textbook) into a review-notes page in which every
-  paragraph names the source it rests on. Version 0.1.0 (`CHANGELOG.md`).
+  paragraph names the source it rests on. Version 0.1.1 (`CHANGELOG.md`).
 - The method is `skill/SKILL.md` (English, steps 0-7). The tools are in `tools/` (Python 3.12, standard library
   plus numpy and Pillow; pandoc for building pages; ffmpeg for screen recordings).
 - `demo/osc-waves/` is a complete, invented course (no real course, school, teacher or classmate material):
